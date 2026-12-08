@@ -40,6 +40,9 @@ The raw `Orders` table contained 13 distinct quality issues, all cleaned in Powe
 
 Full step-by-step log with rationale: [report/cleaning_log.md](report/cleaning_log.md)
 
+## Data Transformation
+Six calculated columns were added to the Orders table (gross sales, discount amount, net sales, COGS, days to ship, discount band). Row-level values live in Power Query, while totals, margins, and rates are built as DAX measures. Details: [report/transformation_log.md](report/transformation_log.md)
+
 ## Data Model
 *(Add after you build it)* Star schema: `Orders` fact table connected to `Customers`, `Products`, and `Date` dimensions with one-to-many relationships.
 
@@ -66,6 +69,7 @@ margin-watch-ecommerce-kpi-dashboard/
 │
 ├── report/
 │   ├── cleaning_log.md                         # Every cleaning decision and why
+│   ├── transformation_log.md                   # Every transformation & enriching decision and why
 │   └── findings_summary.md                     # Insights and recommendations
 │
 ├── PROJECT_BRIEF.md                            # Scope, goals, questions
@@ -76,6 +80,7 @@ margin-watch-ecommerce-kpi-dashboard/
 - [x] Project brief
 - [x] Data dictionary
 - [x] Data cleaning
+- [x] Data Transformation & Enriching
 - [ ] Data model and DAX measures
 - [ ] Dashboard
 - [ ] Findings report

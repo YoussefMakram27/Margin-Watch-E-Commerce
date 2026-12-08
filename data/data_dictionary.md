@@ -27,6 +27,17 @@ Tables: `Orders`, `Customers`, `Products`
 | `Order Status` | Text | Current status of the order. Values: `Delivered`, `Cancelled`, `Returned`, `Pending`, `Processing`. | Inconsistent casing and leading whitespace present (e.g. `" returned"`, `PENDING`). Standardize before grouping/filtering. |
 | `Shipping Cost` | Number | Cost to ship this line item. | `0` for cancelled orders. ~2% missing on other statuses. |
 
+### Calculated Columns (added in Power Query)
+
+| Column | Type | Logic | Purpose |
+|---|---|---|---|
+| `Gross Sales` | Currency | Quantity × Unit Price | Sales at sticker price |
+| `Discount Amount` | Currency | Gross Sales × Discount | Price given away |
+| `Net Sales` | Currency | Gross Sales − Discount Amount | Sales after discount |
+| `COGS` | Currency | Quantity × Cost Price | Product cost |
+| `Days to Ship` | Whole number | Ship Date − Order Date (null if not shipped) | Fulfillment speed |
+| `Discount Band` | Text | Grouped from Discount | Margin impact by discount level |
+
 ---
 
 ## Table: Customers
